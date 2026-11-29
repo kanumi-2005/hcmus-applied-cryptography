@@ -1,0 +1,18 @@
+\begin{problem}{\bf Elliptic curve public-key encryption} (5 points)\\
+Let $E$ be an elliptic curve defined over $\ZZ_p$, where $p$ is a
+prime. Let $n = \# E(\ZZ_p)$, and suppose that $n$ is prime. Let $P \in
+E(\ZZ_p)$ with $P \neq \infty$.\\
+In the \emph{basic ElGamal elliptic curve public-key encryption scheme},
+Alice's private key is an integer $a \in_R [1,n-1]$, and her public key
+is $A = aP$. To encrypt a message $M \in E(\ZZ_p)$ for Alice, Bob selects
+$k \in_R [1,n-1]$ and sends the ciphertext $c=(c_1,c_2)$, where
+$c_1 = kP$ and $c_2 = M + kA$.
+\begin{enumerate}
+\item Describe how Alice can efficiently recover $M$ from $c$.
+\item Show that the basic ElGamal elliptic curve public-key encryption
+scheme is vulnerable to a \emph{chosen-ciphertext} attack.
+\end{enumerate}
+\end{problem}
+
+\begin{loigiai}
+\end{loigiai}

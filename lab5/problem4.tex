@@ -1,0 +1,19 @@
+\begin{problem}{\bf ECDSA} (10 points)\\
+In a \emph{key-only attack}, the adversary knows the domain parameters
+and the signer's public key $A$, but does not learn any of their signed
+messages.
+\begin{enumerate}[label=(\alph*)]
+\item Show that ECDSA is existentially forgeable under a key-only
+attack if the hash function $H$ is not preimage resistant. You may
+assume that the range of $H$ is $[0,n-1]$.
+\item Suppose now that $H : \{0,1\}^* \longrightarrow [1,n-1]$ is
+collision resistant. Suppose that $P=(0,y)$ (for some $y \in \ZZ_p$)
+and that the verifier only checks that $0 \leq r,s \leq n-1$ (instead
+of checking that $1 \leq r,s \leq n-1$) in signature verification.
+Let $M \in \{0,1\}^*$. Show that an adversary can forge a signature
+on $M$ under a key-only attack.
+\end{enumerate}
+\end{problem}
+
+\begin{loigiai}
+\end{loigiai}
