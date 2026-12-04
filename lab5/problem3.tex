@@ -10,6 +10,7 @@ that $H$ is collision resistant using a reasonable computational assumption
 \end{problem}
 
 \begin{loigiai}
+<<<<<<< HEAD
 
 
 Giả sử tồn tại hai cặp đầu vào khác nhau
@@ -74,5 +75,44 @@ ta có thể tính được $x$, tức là giải được bài toán ECDLP.
 
 Do đó, H có tính kháng va chạm.
 
+=======
+Assume that ECDLP is computationally intractable on P-256. Since $n$ is prime and
+$P\neq\infty$, the point $P$ generates $E(\ZZ_p)$. Hence, because
+$Q\neq\infty$, there exists a unique integer $\ell\in[1,n-1]$ such that
+\[
+  Q=\ell P.
+\]
+
+Suppose that an adversary can efficiently find a collision
+\[
+  H((a,b))=H((a',b')),
+\]
+where $(a,b)\neq(a',b')$. Then
+\[
+  aP+bQ=a'P+b'Q.
+\]
+Rearranging and substituting $Q=\ell P$, we obtain
+\[
+  (a-a')P=(b'-b)\ell P.
+\]
+Since $P$ has order $n$,
+\[
+  a-a'\equiv(b'-b)\ell\pmod n.
+\]
+If $b=b'$, then $a\equiv a'\pmod n$. Since both $a$ and $a'$ belong to
+$[0,n-1]$, this implies $a=a'$, contradicting the assumption that the
+inputs are distinct. Thus,
+\[
+  b'-b\not\equiv0\pmod n.
+\]
+Since $n$ is prime, $(b'-b)^{-1}\bmod n$ exists. Consequently, the
+adversary can compute
+\[
+  \ell=(a-a')(b'-b)^{-1}\bmod n.
+\]
+This efficiently solves the ECDLP instance $(P,Q)$, contradicting our
+assumption. Therefore, $H$ is collision resistant under the ECDLP
+assumption on P-256.
+>>>>>>> 562231a (feat(lab5): add solution to problem 3)
 \end{loigiai}
 
