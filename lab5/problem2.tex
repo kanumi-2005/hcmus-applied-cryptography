@@ -15,4 +15,35 @@ scheme is vulnerable to a \emph{chosen-ciphertext} attack.
 \end{problem}
 
 \begin{loigiai}
+\begin{enumerate}[label=(\alph*)]
+\item Since $A=aP$, we have
+\[
+  c_2=M+kA=M+kaP=M+ac_1.
+\]
+Therefore, Alice can recover $M$ by computing
+\[
+  M=c_2-ac_1.
+\]
+This computation can be performed efficiently using the double-and-add
+algorithm and elliptic curve point subtraction.
+
+\item Let $c=(c_1,c_2)$ be the target ciphertext. The adversary selects
+any non-identity point $T\in E(\ZZ_p)$ and constructs a new ciphertext
+\[
+  c'=(c_1,c_2+T).
+\]
+Since $T\neq\infty$, we have $c'\neq c$. The adversary submits $c'$ to
+the decryption oracle, which returns
+\[
+  M'=(c_2+T)-ac_1=M+T.
+\]
+The adversary then computes
+\[
+  M=M'-T.
+\]
+Thus, the adversary can efficiently recover the original message with
+only one decryption-oracle query, without knowing Alice's private key.
+Hence, the basic elliptic curve ElGamal encryption scheme is vulnerable
+to an adaptive chosen-ciphertext attack (CCA2).
+\end{enumerate}
 \end{loigiai}
