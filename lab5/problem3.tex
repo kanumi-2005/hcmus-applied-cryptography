@@ -10,4 +10,69 @@ that $H$ is collision resistant using a reasonable computational assumption
 \end{problem}
 
 \begin{loigiai}
+
+
+Giả sử tồn tại hai cặp đầu vào khác nhau
+$(a,b)\neq(a',b')$ sao cho:
+$$
+H((a,b))=H((a',b')).
+$$
+
+Theo định nghĩa của hàm $H$:
+$$
+aP+bQ=a'P+b'Q.
+$$
+
+Chuyển vế, ta được:
+\[
+(a-a')P=(b'-b)Q. \tag{1}
+\]
+
+
+Vì nhóm điểm của đường cong P-256 có cấp nguyên tố $n$,
+và $P,Q$ đều khác điểm vô cực, nên tồn tại duy nhất
+$x\in[1,n-1]$ sao cho:
+\[
+Q=xP.
+\]
+
+Việc tìm $x$ từ hai điểm công khai $P,Q$ chính là
+bài toán ECDLP.
+
+Thay $Q=xP$ vào phương trình (1):
+\[
+(a-a')P=(b'-b)xP.
+\]
+
+Vì $P$ có cấp $n$, suy ra:
+\[
+a-a'\equiv x(b'-b)\pmod n. \tag{2}
+\]
+
+% \textbf{Bước 3: Tìm được va chạm thì giải được ECDLP.}
+
+Do $(a,b)\neq(a',b')$, ta có:
+\[
+b'-b\not\equiv 0\pmod n.
+\]
+
+Thật vậy, nếu $b'=b$ thì từ (2) suy ra
+$a=a'$, mâu thuẫn với giả thiết hai đầu vào khác nhau.
+
+Vì $n$ là số nguyên tố nên $(b'-b)$ có nghịch đảo
+theo modulo $n$.
+
+Nhân hai vế của (2) với nghịch đảo này, ta được:
+$$
+{x=(a-a')(b'-b)^{-1}\pmod n.}
+$$
+
+Như vậy, nếu tìm được một va chạm của hàm $H$,
+ta có thể tính được $x$, tức là giải được bài toán ECDLP.
+
+\textbf{Kết luận:} Theo giả định ECDLP trên đường cong P-256 là khó giải về mặt tính toán, việc tìm va chạm hiệu quả cho hàm $H$ cũng là bất khả thi về mặt tính toán.
+
+Do đó, H có tính kháng va chạm.
+
 \end{loigiai}
+
