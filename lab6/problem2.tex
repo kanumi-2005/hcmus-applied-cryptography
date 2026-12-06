@@ -1,0 +1,27 @@
+\begin{problem}{\bf Bluetooth security \#1} (10 points)\\
+Consider the following variant of the Bluetooth pairing protocol for
+sending confidential and authenticated messages $m \in \{0,1\}^*$ between
+two devices, Alice and Bob. Here, $(p,E,n,P)$ are the parameters
+associated with the P-256 elliptic curve.
+\begin{itemize}
+\item[(i)] Alice selects $x \in_R[1,n-1]$, and sends $X=xP$ to Bob.
+\item[(ii)] Bob selects $y \in_R[1,n-1]$, and sends $Y=yP$ to Alice;
+  Bob computes $K = \mbox{KDF}(yX)$.
+\item[(iii)] Alice computes $K = \mbox{KDF}(xY)$, and sends
+  $N_A \in_R \{0,1\}^{128}$ to Bob.
+\item[(iv)] Bob sends $N_B \in_R \{0,1\}^{128}$ to Alice, and displays
+  $V_B = \mbox{SHA-256}(X,Y,N_A,N_B) \bmod{10^6}$.
+\item[(v)] Alice displays $V_A = \mbox{SHA-256}(X,Y,N_A,N_B) \bmod{10^6}$.
+\item[(vi)] If $V_A=V_B$, the owner of the two devices presses ``OK'';
+   if $V_A \neq V_B$, the owner presses ``Reject'' and the protocol is
+   terminated.
+\item[(vii)] Alice sends $c = \mbox{AES-GCM}_K(m)$ to Bob.
+\item[(viii)] Bob uses $K$ and the AES-GCM verification/decryption procedure
+  to authenticate $c$ and recover $m$.
+\end{itemize}
+Describe and analyze an MITM-attack on this protocol that defeats
+confidentiality without detection.
+\end{problem}
+
+\begin{loigiai}
+\end{loigiai}
