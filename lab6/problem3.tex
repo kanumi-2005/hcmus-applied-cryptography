@@ -1,0 +1,42 @@
+\begin{problem}{\bf Bluetooth security \#2} (10 points)\\
+Recall that the P-256 elliptic curve used in Bluetooth is defined by
+the equation
+\begin{equation}
+\label{eqn-P256}
+E/\ZZ_p \; : \; Y^2 = X^3 -3X + b,
+\end{equation}
+where $p=2^{256}-2^{224} + 2^{192} + 2^{96}-1$, $b \neq 0$, and
+$n=\#E(\ZZ_p)$ is prime. For convenience, the point at
+infinity is represented as $\infty = (0,0)$ (which does not satisfy
+equation~(\ref{eqn-P256}) since $b \neq 0$).\\
+Let $A = (u,v) \in E(\ZZ_p)$, with $u\neq 0$ and $v \neq 0$.
+\begin{enumerate}[label=(\alph*)]
+\item Let $A'=(u,0)$; here, $u$ is the $x$-coordinate of the
+point $A$. Show that $A' \not\in E(\ZZ_p)$.
+\item Suppose that Alice uses the addition formula for $E(\ZZ_p)$
+(as described on slide~8.12, and without checking whether $A' \in E(\ZZ_p)$)
+to compute $B= A' + A'$. What is $B$?
+\item Let $k \in_R [1,n-1]$. Suppose that Alice uses the addition formula
+for $E(\ZZ_p)$ (as described on slide~8.12, and without checking whether
+$A' \in E(\ZZ_p)$) when computing $C=kA'$. What is $C$?
+\item In the Bluetooth standard and Bluetooth implementations, the
+verification value $V_A$ in Phase~2 (see slide~9.11) is actually
+\[ V_A = (\mbox{SHA-256}(\overline{X},\overline{Y},N_A,N_B) \bmod{2^{32}} )
+\bmod{10^6}\]
+instead of
+\[ V_A = (\mbox{SHA-256}(X,Y,N_A,N_B) \bmod{2^{32}}) \bmod{10^6};\]
+here $\overline{X}$ and $\overline{Y}$ denote the $x$-coordinates of $X$
+and $Y$. Similarly, the verification value $V_B$ is actually
+$V_B = (\mbox{SHA-256}(\overline{X},\overline{Y},N_A,N_B) \bmod{2^{32}})
+\bmod{10^6}$.
+Furthermore, in steps~1 and 4, $C_B$ is actually computed as
+\[ C_B = \mbox{HMAC-SHA-256}_{N_B}(\overline{Y},\overline{X}). \]
+Describe and analyze an MITM attack on the Bluetooth security protocol
+(in Numeric Comparison mode), whereby an active adversary can learn the
+link key $LK$ with non-negligible probability (e.g., 25\%).
+\item Describe a simple countermeasure for preventing the MITM attack.
+\end{enumerate}
+\end{problem}
+
+\begin{loigiai}
+\end{loigiai}
