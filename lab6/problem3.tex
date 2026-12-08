@@ -39,4 +39,39 @@ link key $LK$ with non-negligible probability (e.g., 25\%).
 \end{problem}
 
 \begin{loigiai}
+\begin{enumerate}[label=(\alph*)]
+\item Giả sử $A' \in E(\ZZ_p)$, khi đó ta có \begin{equation*}
+  0 \equiv u^3 - 3u + b \equiv v \pmod{p},
+\end{equation*} mâu thuẫn với $v\ne 0$. Vậy điều giả sử là sai hay $A'\not\in E(\ZZ_p)$.
+\item Dễ thấy $-A' = (u, -0) = A'$. Do đó $A' + A' = \infty = (0, 0)$.
+\item Ta có \begin{equation*}
+kA' = \begin{cases}
+\infty = (0, 0) & \text{nếu $k$ chẵn,}\\
+A' = (u, 0) & \text{nếu $k$ lẻ.}
+\end{cases}
+\end{equation*}
+\item Ta xây dựng thuật toán tấn công MITM như sau\footnote{Tham khảo Fully-Active MitM Attack từ
+https://eprint.iacr.org/2019/1043 (mục 4.2).}:
+\begin{enumerate}[label=\arabic*.]
+\item Adversary lắng nghe $A$ và $B$.
+\item Ở phase 1, adversary thay đổi $X$ được gửi từ Alice tới Bob bằng $X' = (\overline{X}, 0)$ và thay đổi $Y$ được gửi
+từ Bob tới Alice bằng $Y' = (\overline{Y}, 0)$. Giả sử lúc này Alice và Bob tương ứng dùng shared secret key là $K_A$ và
+$K_B$.
+\item Không can thiệp vào phase 2 và lắng nghe $N_A$ và $N_B$.
+\item Ở phase 3, adversary nhận $E_A$ được gửi từ Alice tới Bob và tìm $K_A' \in \{\infty, Y'\}$ sao cho 128 bit cao
+nhất $\text{HMAC-SHA-256}_{K_A'}(N_A, N_B, A, B)$ bằng $E_A$. \begin{itemize}
+\item Nếu $K_A' = \infty$ thì gửi $E_A$ cho Bob và chọn $K_B' = \infty$.
+\item Nếu $K_A' = Y'$ thì chọn ngẫu nhiên $K_B' \in \{\infty, X'\}$ và gửi $E_A'$ bằng với 128 bit cao nhất của
+$\text{HMAC-SHA-256}_{K_B'}(N_A, N_B, A, B)$ cho Bob.
+\item Nếu $K_B'$ không đúng với $K_B$ được tính bởi Bob thì protocol dừng.
+\item Nếu không, adversary nhận $E_B$ được gửi từ Bob tới Alice và thay lại bằng $E_B'$ bằng với 128 bit cao nhất của
+$\text{HMAC-SHA-256}_{K_A'}(N_B, N_A, B, A)$.
+\end{itemize}
+\item Adversary tính LK được lưu bởi Alice và Bob bằng cách dùng tương ứng $K_A'$ và $K_B'$.
+\end{enumerate}
+Theo câu (c) thì $K_A \in \{\infty, Y'\}$ và $K_B \in \{\infty, X'\}$. Vì $\overline{X'} = X$ và $\overline{Y'}=Y$ nên ở
+phase 2 không bị ảnh hưởng bởi $X'$ và $Y'$. Ở phase 3, ta có xác suất gần bằng 1 là $K'_A = K_A$ và xác suất gần $1/2$
+là $K'_B = K_B$. Do đó xác suất để thuật toán thành công là khoảng $1/2$ (đáng kể).
+\item Biện pháp đối phó đơn giản là kiểm tra $X$ và $Y$ thuộc $E(\ZZ_p)$ trước khi áp dụng các phép toán.
+\end{enumerate}
 \end{loigiai}
