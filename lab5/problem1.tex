@@ -8,4 +8,17 @@ number of bit operations that the algorithm expends.
 \end{problem}
 
 \begin{loigiai}
+Đặt $k = \lfloor \log_2{n}\rfloor + 1$. Viết $\ell$ dưới dạng nhị phân: $\ell = \sum_{i = 0}^{k - 1} \ell_i 2^i$.
+Ta xây dựng thuật toán Point Multiplication như sau: \begin{enumerate}[label=\alph*.]
+\item Nếu $\ell_0 = 1$ thì $B\gets P$, nếu không thì $B = \infty$.
+\item $A \gets P$.
+\item Cho $i$ từ $1$ đến $k - 1$:
+\begin{enumerate}[label=\roman*.]
+  \item $A \gets A + A$.
+  \item Nếu $m_i = 1$ thì $B \gets B + A$.
+\end{enumerate}
+\item Trả về $B$.
+\end{enumerate} Gọi $S$ là running time của thuật toán point addition trong $E$ theo quy tắc trong slide 8.12. Khi đó,
+số lần thực hiện point addition tối đa ở thuật toán trên là $2k$. Do đó running time của thuật toán là $O(2kS)$. Dễ thấy
+$S \in O(k^2)$ nên thuật toán trên có running time thuộc $O(2k^3)$ cũng có độ phức tạp đa thức.
 \end{loigiai}
