@@ -16,4 +16,12 @@ on $M$ under a key-only attack.
 \end{problem}
 
 \begin{loigiai}
+\begin{enumerate}[label=(\alph*)]
+\item Chọn $u_1 \in [0, n - 1]$ và $u_2 \in [1, n - 1]$ bất kì sao cho $R = u_1P + u_2A$, $R\ne \infty$ và $r = x(R)\ne
+0$. Chọn $s \in [1, n - 1]$ sao cho $rs^{-1} = u_2 \bmod{n}$ và $m \in [0, n - 1]$ sao cho $ms^{-1} = u_1 \bmod{n}$.  Vì
+$H$ không PR nên ta tìm được $M \in \{0, 1\}^\ast$ một cách khả thi tính toán với xác suất thành công đáng kể sao
+cho $m = H(M)$. Khi đó $\bigl( M, (r, s) \bigr )$ là cặp message-signature giả mạo.
+\item Chọn $r = 0$ và $s = m$ với $m = H(M)$. Khi đó $u_1 = ms^{-1} \bmod{n} = 1$ và $u_2 = rs^{-1} \bmod{n} = 0$. Do đó
+$R = u_1P + u_2A = P = (0,  y)$. Rõ ràng $x(R) = 0 = r$. Do vậy $(r, s)$ là signature của $M$.
+\end{enumerate}
 \end{loigiai}
