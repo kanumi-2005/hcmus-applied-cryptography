@@ -9,4 +9,104 @@ that your algorithm be ``optimal'').
 \end{problem}
 
 \begin{loigiai}
+Let $B=2^{48}$. Then
+\[
+  n=B^6-B^3-B+1,
+\]
+and therefore
+\[
+  B^6\equiv B^3+B-1\pmod n.
+\]
+Write the inputs in radix $B$ as
+\[
+  a=\sum_{i=0}^{5}a_iB^i,
+  \qquad
+  b=\sum_{i=0}^{5}b_iB^i,
+  \qquad 0\leq a_i,b_i<B.
+\]
+The limbs are obtained by 48-bit shifts and masks, so no division is
+needed.
+
+First compute the schoolbook product
+\[
+  ab=\sum_{i=0}^{10}c_iB^i,
+  \qquad
+  c_k=\sum_{i+j=k}a_ib_j.
+\]
+We store the coefficients in a signed array $c[0\ldots 11]$, with
+$c_{11}=0$. For every $i\geq6$,
+\[
+  B^i=B^{i-6}B^6
+  \equiv B^{i-3}+B^{i-5}-B^{i-6}\pmod n.
+\]
+Thus the high-degree coefficients can be eliminated from high to low
+using exactly the updates in the following algorithm.
+
+\begingroup
+\SetAlgorithmName{Algorithm}{Algorithm}{List of Algorithms}
+\begin{algorithm}[H]
+\caption{Multiplication modulo $n$ in radix $2^{48}$}
+\KwIn{$a,b\in[0,n-1]$, represented by six 48-bit limbs}
+\KwOut{$a\cdot b\bmod n$}
+$c[0\ldots11]\gets0$\;
+\For{$i\gets0$ \KwTo $5$}{
+  \For{$j\gets0$ \KwTo $5$}{
+    $c[i+j]\gets c[i+j]+a_i b_j$\;
+  }
+}
+\For{$i\gets11$ \KwDownTo $6$}{
+  $t\gets c[i]$\;
+  $c[i-3]\gets c[i-3]+t$\;
+  $c[i-5]\gets c[i-5]+t$\;
+  $c[i-6]\gets c[i-6]-t$\;
+  $c[i]\gets0$\;
+}
+    \While{true}{
+  \For{$i\gets0$ \KwTo $5$}{
+    $q\gets\lfloor c[i]/B\rfloor$\;
+    $c[i]\gets c[i]-qB$\;
+    $c[i+1]\gets c[i+1]+q$\;
+  }
+  \If{$c[6]=0$}{\KwBreak}
+        $t\gets c[6]$\;
+        $c[6]\gets0$\;
+  $c[3]\gets c[3]+t$\;
+  $c[1]\gets c[1]+t$\;
+  $c[0]\gets c[0]-t$\;
+}
+$r\gets\sum_{i=0}^{5}c[i]B^i$\;
+\If{$r\geq n$}{$r\gets r-n$}
+\KwRet{$r$}\;
+\end{algorithm}
+\endgroup
+
+In the normalization loop, $q$ is obtained by an arithmetic right shift
+by 48 bits, while $c[i]-qB$ is the low 48-bit word. Hence this step does
+not use long division. After the initial reduction, every remaining
+coefficient is $O(B^2)$. The first carry pass produces a carry of size
+$O(B)$, the second produces only a constant-size carry, and a final pass
+removes it. Thus only a constant number of normalization passes is
+required.
+
+When normalization terminates, $0\leq c[i]<B$ for $0\leq i<6$, so
+$0\leq r<B^6$. Since $B^6<2n$, at most one conditional subtraction is
+needed. For a limbwise implementation, the radix-$B$ representation of
+the modulus is
+\[
+  n=(B-1)B^5+(B-1)B^4+(B-2)B^3
+    +(B-1)B^2+(B-1)B+1.
+\]
+Therefore, the comparison and subtraction also use only six 48-bit
+limbs.
+
+Each elimination step is valid modulo $n$ by the congruence for $B^6$.
+Carry propagation preserves the represented integer exactly, and
+folding the carry in $c[6]$ again applies the same congruence. Hence the
+returned value is congruent to $ab$ modulo $n$ and lies in $[0,n-1]$.
+
+The schoolbook product uses $6^2=36$ multiplications of 48-bit words.
+All coefficient accumulation, modular reduction, carry propagation,
+comparison, and final subtraction require only a constant number of
+additional 48-bit operations. The algorithm uses no long division; its
+dominant cost is the 36 word multiplications.
 \end{loigiai}
