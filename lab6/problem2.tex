@@ -24,4 +24,16 @@ confidentiality without detection.
 \end{problem}
 
 \begin{loigiai}
+Adversary thực hiện tấn công như sau: \begin{enumerate}[label=\arabic*.]
+\item Ở bước (i) và (ii), adversary thay đổi $X$ được gửi từ Alice tới Bob bằng $X' = x'P$ và thay đổi $Y$ được gửi từ
+Bob tới Alice bằng $Y' = y'P$. Lúc này shared secret key của Alice và Bob tương ứng là $K_A = \mbox{KDF}(y'X)$ và $K_B =
+\mbox{KDF}(x'Y)$.
+\item Ở bước (iv), adversary nhận được $N_B$ từ Bob gửi tới Alice và tính được $$V_B = \mbox{SHA-256}(X', Y, N_A, N_B)
+\bmod{10^6}.$$ Adversary thay đổi $N_B$ bằng $N'_B$ sao cho $V_A := \mbox{SHA-256}(X, Y', N_A, N_B') \bmod{10^6} =
+V_B \bmod{10^6}$.
+\item Ở bước (vi), do $V_A = V_B$ nên protocol tiếp tục.
+\item Ở bước (vii), adversary sử dụng $K_A$ để decrypt $c$ từ Alice và Bob. Và sử dựng $K_B$ để encrypt $m$ và gửi cho
+Bob thay cho $c$.
+\end{enumerate} Ta tìm $N'_B$ bằng cách thử từng giá trị. Giả sử SHA-256 là hàm ngẫu nhiên. Xác suất thành công mỗi lần
+thử là $1/10^6$. Do đó kì vọng số lần thử là $10^6$.
 \end{loigiai}
