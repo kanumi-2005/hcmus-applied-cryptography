@@ -39,4 +39,76 @@ link key $LK$ with non-negligible probability (e.g., 25\%).
 \end{problem}
 
 \begin{loigiai}
+\begin{enumerate}[label=(\alph*)]
+
+%-------------------- (a) --------------------
+\item Vì $A=(u,v)\in E(\mathbb{Z}_p)$ nên
+$
+v^2\equiv u^3-3u+b\pmod p.
+$
+Giả sử $A'=(u,0)\in E(\mathbb{Z}_p)$, khi đó
+$
+0^2\equiv u^3-3u+b\pmod p.
+$
+Kết hợp hai phương trình:
+$
+v^2\equiv 0\pmod p
+\Rightarrow v=0
+$ (vì $p$ là số nguyên tố), 
+mâu thuẫn với giả thiết $v\neq 0$.
+Vậy
+$
+{A'\notin E(\mathbb{Z}_p).}
+$
+
+%-------------------- (b) --------------------
+\item Áp dụng công thức nhân đôi điểm trên elliptic curve:
+$$
+\lambda=\frac{3u^2-3}{2\cdot 0}
+$$
+Vì mẫu số bằng $0$, phép nhân đôi cho kết quả là điểm vô cực. Do tung độ của $A'$ bằng $0$ nên
+$
+-A'=(u,-0)=(u,0)=A'.
+$
+Do đó
+$
+B=2A'=\infty=(0,0).
+$
+
+%-------------------- (c) --------------------
+\item Từ câu (b), ta có
+$
+2A'=\infty.
+$
+Vì $\infty$ là phần tử đơn vị của phép cộng điểm, xét hai trường hợp:
+
+\textbf{Trường hợp 1: $k$ chẵn.}
+
+Đặt $k=2m$, khi đó
+$
+C=kA'=2mA'=m(2A')=m\infty=\infty.
+$
+
+\textbf{Trường hợp 2: $k$ lẻ.}
+
+Đặt $k=2m+1$, khi đó
+$$
+\begin{aligned}
+C&=kA'=2mA'+A'\\
+&=m(2A')+A'\\
+&=\infty+A'=A'.
+\end{aligned}
+$$
+
+Vậy
+$$
+C=kA'=
+\begin{cases}
+\infty=(0,0), & \text{nếu } k \text{ chẵn},\\
+A'=(u,0), & \text{nếu } k \text{ lẻ}.
+\end{cases}
+
+$$
+
+\end{enumerate}
 \end{loigiai}
